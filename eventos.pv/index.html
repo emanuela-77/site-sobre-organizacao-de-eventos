@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Lá Belle Décor - Eventos</title>
+        <link rel="stylesheet" href="./style.css">
+        <link rel="icon" type="image/png" href="img/logo.png.jpeg">
+    </head>
+    <body>
+        <header>
+            <div class="logo-container">
+            <img src="img/logo.png.jpeg" alt="Lá Belle Décor" class="logo">
+            <h1>Lá Belle Décor</h1>
+            <p>ORGANIZE SEU EVENTO COM ELEGÂNCIA!</p>
+            </div>
+        </header>
+
+        <main> 
+            <form id="eventoForm">
+                <label for="tipoEvento">Tipo de Evento:</label>
+                <select id="tipoEvento" required>
+                    <opition value="">Selecione</opition>
+                    <option value="Casamento">Casamento</option>
+                    <option value="Aniversário">Aniversário</option>
+                </select>
+
+                <label for="cantor">Cantor:</label>
+                <select id="Cantor" required>
+                    <option value="">Selecione</option>
+                    <option value="Adeyse Alves">Adeyse Alves</option>
+                    <option value="Raquel dos Teclados">Raquel dos Teclados</option>
+                    <option value="Banda Loz Kuatros">Banda Loz Kuatros</option>
+                    <option value="Julia Geovana">Julia Geovana</option>
+                </select>
+
+                <label for="DJ">DJ:</label>
+                <select id="DJ" required>
+                    <option value="">Selecione</option>
+                    <option value="Tointodas">Tointodas</option>
+                    <option value="Dj Papa">Dj Papa</option>
+                    <option value="Dj Japa">Dj Japa</option>
+                </select>
+
+                <label for="Fotográfo">Fotográfo:</label>
+                <select id="Fotográfo" required>
+                    <option value="">Selecione</option>
+                    <option value="Clericato/Fotográfo">Clericato/Fotográfo</option>
+                    <option value="Tointodas">Tointodas</option>
+                </select>
+
+                <label for="Buffet">Buffet:</label>
+                <select id="Buffet" required>
+                    <option value="">Selecione</option>
+                    <option value="Sparttacus">Sparttacus</option>
+                    <option value="Garçons & Cia">Garçons e Cia</option>
+                </select>
+
+                <button type="submit">Entrar em contato</button>
+            </form>
+        </main>
+
+        <footer>
+            <p> 2025 Lá Belle Décor</p>
+        </footer>
+
+        <script>
+            document.getElementByld("eventoForm").addEventListener("submit",function(e){
+            
+                e.preventeDefault();
+
+                const tipo = document.getElementByld("tipoEvento").value;
+                const cantor = document.getElementByld("cantor").value;
+                const dj = document.getElementByld("dj").value;
+                const fotográfo = document.getElementByld("fotográfo").value;
+                const Buffet = document.getElementByld("buffet").value;
+
+                const mensagem = 'Olá! Gostaria de organizar um ${tipo} com os seguintes serviços:%0A' +
+                ' Cantor: ${cantor}%0A ' +
+                ' DJ: ${dj}%0A' +
+                ' Fotográfo: ${fotográfo}%0A' +
+                ' Buffet: ${buffet}' +
+                'OBRIGADA PELA PREFERÊNCIA!';
+
+                const telefone = "(75) 98856-9649";
+
+                window.open('https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}');
+                
+            }); 
+        </script> 
+    </body>
+    </html>
